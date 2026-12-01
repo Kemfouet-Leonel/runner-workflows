@@ -12,7 +12,7 @@ jobs:
 
     steps: 
       - name: checkout
-        uses: actions/checkouet@v4
+        uses: actions/checkout@v4
       - name: Node version
         run: node --version
       - name: Display
