@@ -1,0 +1,36 @@
+name: working-directory
+
+on:
+  push:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    container:          # utilise un container docker 
+      image: node:20
+
+    steps: 
+      - name: checkout
+        uses: actions/checkouet@v4
+      - name: Node version
+        run: node --version
+      - name: Display
+        run: echo "Running inside a container"
+
+  demo:
+    runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: backend
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Backend
+        run: pwd
+
+      - name: Frontend
+        run: pwd
+        working-directory: frontend

@@ -1,7 +1,6 @@
 name: Runner Demo
 
 on:
-  workflow_dispatch:    # éxécution manuelle
   push:
 
 jobs:

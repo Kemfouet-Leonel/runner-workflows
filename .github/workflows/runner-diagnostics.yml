@@ -1,0 +1,53 @@
+name: Runner Diagnostics
+
+on:
+  workflow_dispatch:    # lancement manuelle
+
+permissions:           # les permissions
+  contents: read
+
+jobs:
+  diagnostics:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10        
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4    # Récupère le repository
+
+      - name: Display operating system
+        run: cat /etc/os-release     # Affiche des informations sur Linux
+
+      - name: Display Runner OS
+        run: echo "$RUNNER_OS"     # Affiche la variable du système
+
+      - name: Display Runner architecture
+        run: echo "$RUNNER_ARCH"     # Affiche l'architecture
+
+      - name: Display Runner name
+        run: echo "$RUNNER_NAME"      # Affiche le nom du runner
+
+      - name: Display Workspace
+        run: echo "$GITHUB_WORKSPACE"   # Affiche le workspace
+
+      - name: Verify Python
+        run: python --version
+
+      - name: Verify Git
+        run: git --version
+
+      - name: Create report
+        run: |
+          echo "Runner diagnostics" > report.txt  
+          echo "OS: $RUNNER_OS" >> report.txt 
+          echo "Architecture: $RUNNER_ARCH" >> report.txt
+          echo "Runner: $RUNNER_NAME" >> report.txt
+
+      - name: Display report
+        run: cat report.txt
+
+      - name: Upload report
+        uses: actions/upload-artifact@v4    # sauvegarde dans l'artifact
+        with:
+          name: runner-report      # nom de l'artifact
+          path: report.txt          # le fichier à sauvegarder

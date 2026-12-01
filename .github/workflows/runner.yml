@@ -34,3 +34,19 @@ jobs:
 
       - name: information of DNS
         run: dig name
+
+    # informations (version) sur les runners GitHub-hosted préinstallés
+      - name: Python
+        run: python --version
+
+      - name: Node
+        run: node --version
+
+      - name: Git
+        run: git --version
+
+      - name: Docker
+        run: docker --version
+
+      - name: Java
+        run: java --version
