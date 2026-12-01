@@ -5,7 +5,7 @@ on:
 
 jobs:
   demo:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-22.04
 
     steps:
       - name: Display system
@@ -16,3 +16,21 @@ jobs:
 
       - name: Display files
         run: ls -la
+      
+      - name: show OS
+        run: cat /etc/os-release
+
+      - name: Hostname
+        run: hostname
+
+      - name: Information on RAM 
+        run: free -h
+  
+      - name: Aborescence file
+        run: tree
+
+      - name: Partition disk
+       run: lsblk
+
+      - name: information of DNS
+        run: dig name

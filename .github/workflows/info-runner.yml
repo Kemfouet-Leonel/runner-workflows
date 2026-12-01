@@ -1,0 +1,30 @@
+name: Runner Information
+
+on:
+  workflow_dispatch:     # Permet de lancer manuellement le workflow
+
+jobs:
+  info:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Display OS
+        run: echo "$RUNNER_OS"   # Affiche le système d'exploitation
+
+      - name: Display architecture
+        run: echo "$RUNNER_ARCH"  # Affiche l'architecture
+
+      - name: Display Runner
+        run: echo "$RUNNER_NAME"  #   Affiche le nom du runner
+
+      - name: Display workspace
+        run: echo "$GITHUB_WORKSPACE"  # Affiche le workspace
+
+      - name: Display repository
+        run: echo "$GITHUB_REPOSITORY"  # Affiche le repository
+
+      - name: Display commit
+        run: echo "$GITHUB_SHA"   # Affiche le commit
+
+      - name: Display temp directory
+        run: echo "$RUNNER_TEMP"   # Affiche le répertoire temporaire
