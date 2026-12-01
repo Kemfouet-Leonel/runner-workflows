@@ -1,0 +1,18 @@
+name: Runner Demo
+
+on:
+  push:
+
+jobs:
+  demo:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Display system
+        run: uname -a
+
+      - name: Display directory
+        run: pwd
+
+      - name: Display files
+        run: ls -la
